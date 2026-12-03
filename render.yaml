@@ -1,4 +1,5 @@
-# Render Blueprint: the hosted Helix service (API + dashboard + Postgres).
+# Render Blueprint: the hosted Helix service (API + dashboard). Its Postgres
+# is on Neon (#48), not Render: the free Render database expired.
 # Recorded evidence and the rules arm only - no cluster, Kafka, Jenkins or
 # LLM key. Slack, Jira and GitHub are connected from the dashboard's
 # Connections page (OAuth); the pull request bot opens real PRs only once
@@ -16,10 +17,10 @@ services:
     healthCheckPath: /healthz
     autoDeploy: false
     envVars:
+      # Neon's connection string, entered in Render's dashboard. It needs
+      # sslmode=require; scripts/render-start.sh adds the psycopg driver.
       - key: HELIX_DATABASE_URL
-        fromDatabase:
-          name: helix-db
-          property: connectionString
+        sync: false
       - key: HELIX_GITHUB_OAUTH_CLIENT_ID
         sync: false
       - key: HELIX_GITHUB_OAUTH_CLIENT_SECRET
@@ -79,9 +80,3 @@ services:
         value: "false"
       - key: HELIX_VERIFY_FUNCTIONAL
         value: "false"
-
-databases:
-  - name: helix-db
-    plan: free
-    databaseName: helix
-    user: helix

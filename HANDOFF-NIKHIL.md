@@ -34,9 +34,11 @@ Helix, not how anyone uses it.
    VrajVed is the **main owner**.
 2. **Answer #48** (move the database to Neon) and the three stage-1
    questions in **#38** (teams). Everything else waits on those two.
-3. **Note the deadline:** the free Render Postgres (`helix-db`) **expires on
-   2026-11-13**. Before then the data must move (#48), or every incident,
-   team member, service and connection is lost.
+3. **The database is on Neon now.** The free Render Postgres (`helix-db`)
+   expired and was deleted with its data. On 2026-12-03 Helix moved to a
+   fresh Neon database (US West 2, next to the Render service), with the
+   team re-imported and the sample incidents re-seeded. Slack and Jira
+   need reconnecting from the Connections page.
 4. Section 7 lists every open issue, who it waits on, and the next step.
 
 ---
@@ -260,9 +262,9 @@ Migrations run at every boot.
 - **Free tier limits:** the service sleeps after 15 idle minutes;
   **UptimeRobot** pings `/` and `/healthz` every 5 minutes to keep it awake
   and email on downtime. 750 instance hours a month covers one
-  always-on service. **The free Postgres expires 2026-11-13.**
-  The replacement (Neon, #48) needs `sslmode=require` in its connection
-  string; Neon refuses connections without TLS.
+  always-on service. The database is Neon (#48); its connection
+  string is `HELIX_DATABASE_URL` in Render's dashboard and needs
+  `sslmode=require`, since Neon refuses connections without TLS.
 
 ---
 
@@ -358,9 +360,8 @@ Closed since the first version of this handoff: #45 (small follow-ups,
 
 ## 8. Known gaps and risks
 
-- **Database expiry 2026-11-13** (free Render Postgres). Highest priority.
-  On Neon, keep anything from querying the database on a timer: its free
-  plan sleeps when idle and has 100 compute-hours a month.
+- **Neon free plan.** Keep anything from querying the database on a
+  timer: it sleeps when idle and has 100 compute-hours a month.
 - **GitHub App credentials** in Render are refused by GitHub (`http_401`),
   so the PR bot cannot open real PRs until issue #52 is solved. The
   webhook is unaffected and verified.
