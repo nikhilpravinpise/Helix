@@ -32,7 +32,7 @@ named here is recorded in `plan.md` (D1 to D27).
 > - We kept the benchmark on a local cluster on purpose. A managed cloud upgrading itself mid-run would have become the thing we measured.
 >
 > Code: https://github.com/nikhilpravinpise/Helix
-> Demo: [video link]
+> Demo: https://youtu.be/QKTxbhMB6mc
 >
 > If you run CI or Kubernetes for a team and want to try it, comment or DM us. We would rather hear what breaks.
 >
@@ -70,7 +70,7 @@ exported to PNG.
 
 ## Before publishing
 
-- [ ] #68 video is up, and its link replaces `[video link]`.
+- [x] #68 video is up, and its link replaces `[video link]`.
 - [ ] Both owners approved the text above.
 - [ ] Everyone tagged has agreed to it.
 - [ ] After posting, link the post from the README (#73).

@@ -11,6 +11,11 @@ on its own, and asks a human at the points that matter:
   and a reviewer from the service registry, follows review, rework and
   deploy, and hands a failed deploy to the recovery loop.
 
+[![Watch the Helix demo](https://img.youtube.com/vi/QKTxbhMB6mc/maxresdefault.jpg)](https://youtu.be/QKTxbhMB6mc)
+
+**Demo video:** [Helix on YouTube](https://youtu.be/QKTxbhMB6mc), a walkthrough
+of recovery, change review, approvals and the architecture.
+
 Postgres is the source of truth. Slack, Jira and Notion are projections of
 it, fed through a transactional outbox; a Neo4j graph is re-derived from it
 with `helix graph-sync`.
